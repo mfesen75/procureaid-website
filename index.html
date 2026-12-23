@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureAid Distributions | Amazon Wholesale & Brand Management</title>
+  <meta name="description" content="ProcureAid Distributions is your dedicated Amazon wholesale and brand management partner across Amazon Canada (Amazon.ca) and the US (Amazon.com)." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0a0a0a',
+              charcoal: '#121212',
+              surface: '#161616',
+              gold: '#d4b996',
+              goldHover: '#c8aa82',
+              goldDark: '#9e825d',
+              border: '#262626',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gold-gradient': 'linear-gradient(135deg, #e5cfad 0%, #d4b996 50%, #b59469 100%)',
+            'hero-mesh': 'radial-gradient(circle at 20% 20%, rgba(212, 185, 150, 0.12) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(200, 170, 130, 0.08) 0%, transparent 40%)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles for subtle luxury polish and animations -->
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid overlay for hero section */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Text gradient for champagne gold highlights */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f0dfc4 0%, #d4b996 55%, #b5956b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glassmorphic cards */
+    .glass-card {
+      background: rgba(20, 20, 20, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(212, 185, 150, 0.45);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px -5px rgba(212, 185, 150, 0.12);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4b996;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-brand-black">
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-brand-black/70 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo: Custom 3-Arrow Stacked White Geometric SVG -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-brand-gold/50 transition-colors">
+            <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ProcureAid Logo">
+              <!-- Top rounded arc/chevron -->
+              <path d="M20 6L6 16.5V21.5L20 11L34 21.5V16.5L20 6Z" fill="#FFFFFF" />
+              <!-- Middle chevron -->
+              <path d="M20 15L6 25.5V30.5L20 20L34 30.5V25.5L20 15Z" fill="#FFFFFF" />
+              <!-- Bottom accent chevron -->
+              <path d="M20 24L8.5 32.5V35L20 26.5L31.5 35V32.5L20 24Z" fill="#d4b996" />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display font-bold text-lg tracking-tight text-white">Procure<span class="text-brand-gold">Aid</span></span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 font-medium mt-0.5">Distributions</span>
+          </div>
+        </a>
+
+        <!-- Desktop Centered Navigation -->
+        <nav class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          <a href="#home" class="px-4 py-1.5 text-sm font-medium text-white bg-white/10 rounded-full transition-colors">Home</a>
+          <a href="#mission" class="px-4 py-1.5 text-sm font-medium text-neutral-300 hover:text-white rounded-full transition-colors">Mission</a>
+          <a href="#services" class="px-4 py-1.5 text-sm font-medium text-neutral-300 hover:text-white rounded-full transition-colors">Services</a>
+          <a href="#why-us" class="px-4 py-1.5 text-sm font-medium text-neutral-300 hover:text-white rounded-full transition-colors">Why Us?</a>
+          <a href="#how-it-works" class="px-4 py-1.5 text-sm font-medium text-neutral-300 hover:text-white rounded-full transition-colors">How It Works</a>
+          <a href="#about" class="px-4 py-1.5 text-sm font-medium text-neutral-300 hover:text-white rounded-full transition-colors">About</a>
+        </nav>
+
+        <!-- Desktop Right CTA -->
+        <div class="hidden md:flex items-center">
+          <a href="#contact" class="px-5 py-2.5 text-sm font-semibold text-brand-black bg-brand-gold hover:bg-brand-goldHover rounded-lg transition-all duration-200 shadow-lg shadow-brand-gold/10 hover:shadow-brand-gold/25">
+            Partner With Us
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 focus:outline-none" aria-label="Toggle Menu">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-charcoal border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-white bg-white/5">Home</a>
+      <a href="#mission" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-neutral-300 hover:text-white hover:bg-white/5">Mission</a>
+      <a href="#services" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-neutral-300 hover:text-white hover:bg-white/5">Services</a>
+      <a href="#why-us" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-neutral-300 hover:text-white hover:bg-white/5">Why Us?</a>
+      <a href="#how-it-works" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-neutral-300 hover:text-white hover:bg-white/5">How It Works</a>
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-lg text-base font-medium text-neutral-300 hover:text-white hover:bg-white/5">About</a>
+      <a href="#contact" class="mobile-link block mt-4 text-center px-5 py-3 rounded-lg text-base font-semibold text-brand-black bg-brand-gold hover:bg-brand-goldHover">Partner With Us</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-[92vh] flex flex-col justify-center pt-28 pb-16 overflow-hidden bg-brand-black">
+    <!-- Background Aesthetics: Mesh Gradient + Subtle Grid -->
+    <div class="absolute inset-0 bg-hero-mesh pointer-events-none"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-brand-black to-transparent pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <!-- Subtle Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-8 reveal active">
+        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+        <span class="text-xs sm:text-sm font-medium text-neutral-300 tracking-wide">Trusted Amazon.ca &amp; Amazon.com Wholesale Partner</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-5xl mx-auto leading-[1.1] reveal active">
+        Move Goods. Accelerate <span class="text-gold-gradient">Growth.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-6 text-base sm:text-lg lg:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed font-light reveal active">
+        ProcureAid Distributions is your dedicated Amazon wholesale and brand management partner—helping brands scale across Amazon Canada and the US with seamless fulfillment, listing optimization, and brand protection.
+      </p>
+
+      <!-- Dual CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-sm sm:text-base font-semibold text-brand-black bg-brand-gold hover:bg-brand-goldHover rounded-xl transition-all duration-200 shadow-xl shadow-brand-gold/15 hover:shadow-brand-gold/30 flex items-center justify-center gap-2">
+          Get Started
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="#services" class="w-full sm:w-auto px-8 py-4 text-sm sm:text-base font-medium text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/15 hover:border-brand-gold/40 rounded-xl transition-all duration-200">
+          Explore Services
+        </a>
+      </div>
+
+      <!-- Subtle Trust Metrics Bar -->
+      <div class="mt-20 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-5xl mx-auto reveal active">
+        <div class="text-center">
+          <p class="font-display font-bold text-xl sm:text-2xl text-white">Canada &amp; US</p>
+          <p class="text-xs sm:text-sm text-brand-gold mt-1">Amazon.ca &amp; .com</p>
+        </div>
+        <div class="text-center">
+          <p class="font-display font-bold text-xl sm:text-2xl text-white">FBA &amp; FBM</p>
+          <p class="text-xs sm:text-sm text-brand-gold mt-1">Cross-Border Ready</p>
+        </div>
+        <div class="text-center">
+          <p class="font-display font-bold text-xl sm:text-2xl text-white">100%</p>
+          <p class="text-xs sm:text-sm text-brand-gold mt-1">Brand Compliance</p>
+        </div>
+        <div class="text-center">
+          <p class="font-display font-bold text-xl sm:text-2xl text-white">MAP</p>
+          <p class="text-xs sm:text-sm text-brand-gold mt-1">Price Protection</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section id="mission" class="py-24 sm:py-32 bg-brand-charcoal relative border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white">
+        Missio<span class="text-brand-gold">n</span>
+      </h2>
+      <p class="mt-8 text-xl sm:text-2xl lg:text-3xl font-light text-brand-gold/95 leading-relaxed max-w-4xl mx-auto">
+        To empower brands with smart, scalable Amazon distribution and management solutions that drive revenue, protect brand integrity, and deliver exceptional customer experiences across North America.
+      </p>
+      <div class="mt-12 w-24 h-0.5 bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- What We Do (Amazon Services Grid) -->
+  <section id="services" class="py-24 sm:py-32 bg-brand-black relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Full-Service Solutions</span>
+        <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-white">What We Do</h2>
+        <p class="mt-4 text-neutral-400 text-base sm:text-lg">
+          End-to-end Amazon wholesale and brand management infrastructure tailored to protect your equity and accelerate North American sales velocity.
+        </p>
+      </div>
+
+      <!-- 6-Card Dark Glassmorphic Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        
+        <!-- Card 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="3PL Warehousing & Wholesale Distribution">
+              <rect x="48" y="42" width="120" height="96" rx="8" fill="#171717" stroke="#d4b996" stroke-opacity="0.35" />
+              <path d="M48 74H168M48 106H168" stroke="#ffffff" stroke-opacity="0.08" />
+              <rect x="192" y="54" width="68" height="68" rx="6" fill="#1c1915" stroke="#d4b996" stroke-opacity="0.55" />
+              <path d="M214 88L224 98L242 78" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="282" y="36" width="70" height="108" rx="8" fill="#141414" stroke="#ffffff" stroke-opacity="0.14" />
+              <path d="M298 62H336M298 84H324M298 106H332" stroke="#d4b996" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Wholesale Distribution (FBA &amp; FBM)</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              We purchase your inventory wholesale and handle end-to-end storage, fulfillment, and replenishment across Amazon fulfillment centers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Listing Optimization & SEO">
+              <path d="M64 132L146 96L212 114L336 46" stroke="#d4b996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M312 44H338V70" stroke="#d4b996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="146" cy="96" r="5" fill="#0a0a0a" stroke="#d4b996" stroke-width="2" />
+              <circle cx="212" cy="114" r="5" fill="#0a0a0a" stroke="#d4b996" stroke-width="2" />
+              <rect x="64" y="38" width="130" height="10" rx="5" fill="#ffffff" fill-opacity="0.12" />
+              <rect x="64" y="56" width="92" height="8" rx="4" fill="#d4b996" fill-opacity="0.35" />
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Listing Optimization &amp; SEO</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              High-converting titles, bullet points, backend keywords, and A+ Content tailored specifically for Amazon’s search algorithm.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cross-Border Logistics CA & US">
+              <circle cx="130" cy="90" r="44" stroke="#d4b996" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+              <circle cx="270" cy="90" r="44" stroke="#d4b996" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+              <path d="M174 90H226" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M216 81L226 90L216 99" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="130" y="95" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700" font-family="Inter, sans-serif">CA</text>
+              <text x="270" y="95" text-anchor="middle" fill="#d4b996" font-size="14" font-weight="700" font-family="Inter, sans-serif">US</text>
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Cross-Border Logistics (CA &amp; US)</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              Seamless DDP shipping, customs brokerage, and North American warehouse distribution so your catalog thrives on both .ca and .com.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brand Protection & MAP Monitoring">
+              <path d="M200 34L254 56V96C254 127 231 147 200 156C169 147 146 127 146 96V56L200 34Z" fill="#191612" stroke="#d4b996" stroke-width="2" />
+              <path d="M182 95L194 107L220 81" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Brand Protection &amp; MAP Monitoring</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              Guard your brand against unauthorized resellers, counterfeits, and price erosion with strict MAP policy enforcement.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_65%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Inventory & Supply Chain Management">
+              <rect x="108" y="96" width="28" height="44" rx="4" fill="#ffffff" fill-opacity="0.14" />
+              <rect x="156" y="74" width="28" height="66" rx="4" fill="#d4b996" fill-opacity="0.35" />
+              <rect x="204" y="54" width="28" height="86" rx="4" fill="#d4b996" fill-opacity="0.6" />
+              <rect x="252" y="38" width="28" height="102" rx="4" fill="#d4b996" />
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Inventory &amp; Supply Chain Management</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              Data-driven demand forecasting to prevent costly stockouts, optimize replenishment cycles, and minimize long-term storage fees.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal">
+          <div class="relative h-44 bg-gradient-to-br from-[#161411] via-[#0e0e0e] to-[#0a0a0a] border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,185,150,0.18),transparent_60%)]"></div>
+            <svg class="w-full h-full opacity-90" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Customer Service & Returns">
+              <rect x="115" y="46" width="170" height="84" rx="12" fill="#171717" stroke="#d4b996" stroke-opacity="0.45" />
+              <path d="M142 76H226M142 98H198" stroke="#d4b996" stroke-width="2" stroke-linecap="round" />
+              <circle cx="254" cy="87" r="10" fill="#d4b996" fill-opacity="0.2" stroke="#d4b996" />
+            </svg>
+          </div>
+          <div class="p-7">
+            <h3 class="font-display font-bold text-xl text-white mb-3">Customer Service &amp; Returns</h3>
+            <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+              Dedicated 24/7 buyer messaging, proactive review management, and hassle-free returns handling to keep your ratings stellar.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Partner With Us? (Split Value Prop Comparison) -->
+  <section id="why-us" class="py-24 sm:py-32 bg-brand-charcoal border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">The ProcureAid Advantage</span>
+          <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+            Why Partner <span class="text-gold-gradient">With Us?</span>
+          </h2>
+          <p class="mt-5 text-neutral-400 text-base sm:text-lg leading-relaxed">
+            Unlike traditional agencies that charge hefty monthly retainers without risking a dollar, ProcureAid acts as your wholesale partner—our success is directly tied to your brand's sell-through rate.
+          </p>
+          <div class="mt-8 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="mt-1 w-5 h-5 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-neutral-300 text-sm sm:text-base"><strong class="text-white">Real skin in the game</strong> as a wholesale inventory buyer.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="mt-1 w-5 h-5 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-neutral-300 text-sm sm:text-base"><strong class="text-white">Zero agency retainer headaches</strong>—we invest alongside you.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="mt-1 w-5 h-5 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-neutral-300 text-sm sm:text-base"><strong class="text-white">Analytical pricing &amp; margin discipline</strong> to keep your brand premium.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="mt-1 w-5 h-5 rounded-full bg-brand-gold/20 text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-neutral-300 text-sm sm:text-base"><strong class="text-white">Transparent monthly reporting</strong> on sales, inventory, and Buy Box health.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Comparison Table -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+          
+          <!-- Managing Alone -->
+          <div class="rounded-2xl p-8 bg-brand-black/60 border border-white/10">
+            <h3 class="font-display font-bold text-lg text-neutral-400 mb-6 pb-4 border-b border-white/10">Managing Amazon Alone</h3>
+            <ul class="space-y-4 text-sm text-neutral-400">
+              <li class="flex items-start gap-3">
+                <span class="text-red-400/80 font-bold">✕</span>
+                High monthly agency fees or in-house payroll overhead
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400/80 font-bold">✕</span>
+                Complex Canada–US customs, duties &amp; tax compliance
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400/80 font-bold">✕</span>
+                Constant Buy Box wars &amp; unauthorized discounters
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-red-400/80 font-bold">✕</span>
+                Unpredictable stockouts and punitive FBA storage fees
+              </li>
+            </ul>
+          </div>
+
+          <!-- Partnering with ProcureAid -->
+          <div class="rounded-2xl p-8 bg-gradient-to-b from-brand-gold/15 to-brand-black border border-brand-gold/40 shadow-2xl shadow-brand-gold/5">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-brand-gold/25">
+              <h3 class="font-display font-bold text-lg text-white">With ProcureAid</h3>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-brand-gold text-brand-black">Recommended</span>
+            </div>
+            <ul class="space-y-4 text-sm text-neutral-200">
+              <li class="flex items-start gap-3">
+                <span class="text-brand-gold font-bold">✓</span>
+                Wholesale purchase orders—immediate predictable revenue
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-brand-gold font-bold">✓</span>
+                Turnkey DDP cross-border logistics for Amazon.ca &amp; .com
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-brand-gold font-bold">✓</span>
+                Active MAP enforcement &amp; catalog hijacker protection
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-brand-gold font-bold">✓</span>
+                Optimized listings, A+ Content &amp; data-backed restocking
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Elite 6-Card "Why Choose Us?" Visual Showcase -->
+      <div class="mt-24 pt-16 border-t border-white/10">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Built For Excellence</span>
+          <h3 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-white">
+            Why Choose <span class="text-gold-gradient">Us?</span>
+          </h3>
+          <p class="mt-4 text-neutral-400 text-base sm:text-lg">
+            Precision fulfillment, data-driven strategy, and white-glove brand stewardship designed to elevate your presence on Amazon.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Card 1: Reliable & On-Time -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_60%_35%,rgba(212,185,150,0.22),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Reliable & On-Time">
+                <polygon points="110,152 290,152 335,186 65,186" fill="#151515" stroke="#d4b996" stroke-opacity="0.25" />
+                <polygon points="155,74 245,74 268,94 132,94" fill="#231f19" stroke="#d4b996" stroke-opacity="0.65" />
+                <rect x="132" y="94" width="136" height="58" rx="4" fill="#141414" stroke="#d4b996" stroke-opacity="0.45" />
+                <path d="M188 123L196 131L214 113" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Reliable &amp; On-Time</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                We deliver with precision and keep your supply chain moving across Canada and the US.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Scalable Solutions -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_35%_30%,rgba(212,185,150,0.22),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Scalable Solutions">
+                <rect x="86" y="42" width="228" height="136" rx="10" fill="#131313" stroke="#d4b996" stroke-opacity="0.35" />
+                <path d="M114 146L172 114L216 128L286 72" stroke="#d4b996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M262 70H288V96" stroke="#d4b996" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="114" y1="74" x2="196" y2="74" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Scalable Solutions</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                Whether you're just launching on Amazon or scaling fast, our infrastructure grows with you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Customer-First Approach -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(212,185,150,0.22),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Customer-First Approach">
+                <circle cx="164" cy="86" r="24" fill="#1b1814" stroke="#d4b996" stroke-width="2" />
+                <circle cx="236" cy="86" r="24" fill="#1b1814" stroke="#d4b996" stroke-width="2" />
+                <path d="M122 162C122 136 142 120 164 120C186 120 206 136 206 162" stroke="#d4b996" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+                <path d="M194 162C194 136 214 120 236 120C258 120 278 136 278 162" stroke="#d4b996" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Customer-First Approach</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                Your success is our mission. We tailor our wholesale and brand services to your exact goals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Advanced Technology -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,rgba(212,185,150,0.24),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Advanced Technology">
+                <rect x="82" y="48" width="236" height="124" rx="12" fill="#121212" stroke="#d4b996" stroke-opacity="0.4" />
+                <rect x="108" y="114" width="22" height="36" rx="3" fill="#d4b996" fill-opacity="0.3" />
+                <rect x="142" y="92" width="22" height="58" rx="3" fill="#d4b996" fill-opacity="0.55" />
+                <rect x="176" y="72" width="22" height="78" rx="3" fill="#d4b996" fill-opacity="0.85" />
+                <path d="M224 84H284M224 108H268M224 132H278" stroke="#d4b996" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Advanced Technology</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                Real-time tracking, sales analytics, and complete inventory visibility at your fingertips.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: Cost-Effective Operations -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,185,150,0.22),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cost-Effective Operations">
+                <circle cx="200" cy="110" r="54" fill="#191612" stroke="#d4b996" stroke-width="2" />
+                <circle cx="200" cy="110" r="44" stroke="#d4b996" stroke-opacity="0.3" stroke-dasharray="4 4" />
+                <path d="M200 78V142M216 92C216 85 209 82 200 82C190 82 184 87 184 94C184 102 192 106 201 108C211 111 217 115 217 124C217 132 210 137 200 137C190 137 183 132 183 125" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Cost-Effective Operations</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                Streamlined prep, fulfillment, and cross-border systems engineered to protect your margins.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 6: Expert Support -->
+          <div class="glass-card rounded-2xl overflow-hidden group reveal">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-[#181511] via-[#101010] to-[#080808] flex items-center justify-center border-b border-white/10">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,185,150,0.22),transparent_65%)]"></div>
+              <svg class="relative z-10 w-full h-full" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Expert Support">
+                <path d="M138 112V102C138 67.7 165.7 40 200 40C234.3 40 262 67.7 262 102V112" stroke="#d4b996" stroke-width="2.5" stroke-linecap="round" />
+                <rect x="122" y="104" width="24" height="44" rx="8" fill="#1a1713" stroke="#d4b996" stroke-width="2" />
+                <rect x="254" y="104" width="24" height="44" rx="8" fill="#1a1713" stroke="#d4b996" stroke-width="2" />
+                <path d="M262 148C262 162 246 172 224 172H208" stroke="#d4b996" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="font-display font-semibold text-xl text-brand-gold">Expert Support</h4>
+              <p class="mt-2.5 text-sm text-neutral-400 leading-relaxed">
+                A dedicated team of Amazon and logistics professionals ready to assist every step of the way.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 sm:py-32 bg-brand-charcoal border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl border border-white/10 bg-brand-black/60 backdrop-blur-md p-8 sm:p-14 text-center overflow-hidden reveal">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent"></div>
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">About ProcureAid</span>
+        <h2 class="mt-4 font-display font-bold text-3xl sm:text-5xl text-white">Rooted in Ontario. Built for North America.</h2>
+        <p class="mt-6 text-neutral-400 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
+          Headquartered in <span class="text-white font-medium">Ontario, Canada</span>, ProcureAid Distributions is a modern cross-border e-commerce partner dedicated to helping manufacturers and consumer brands unlock the full potential of Amazon Canada and the United States. By combining disciplined wholesale purchasing with hands-on marketplace operations, we turn Amazon into a protected, high-growth revenue channel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Inquiry / Contact Section -->
+  <section id="contact" class="py-24 sm:py-32 bg-brand-black border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">Start The Conversation</span>
+        <h2 class="mt-3 font-display font-bold text-3xl sm:text-5xl text-white">Partner With ProcureAid</h2>
+        <p class="mt-4 text-neutral-400 text-base sm:text-lg">
+          Tell us about your brand and catalog. Our partnerships team typically responds within one business day.
+        </p>
+      </div>
+
+      <!-- Contact Form Card -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 reveal">
+        
+        <!-- Confirmation State (Hidden by default) -->
+        <div id="form-success" class="hidden text-center py-12">
+          <div class="w-16 h-16 mx-auto rounded-full bg-brand-gold/20 border border-brand-gold text-brand-gold flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Inquiry Received</h3>
+          <p class="mt-3 text-neutral-300 max-w-md mx-auto">
+            Thank you for reaching out to ProcureAid Distributions. We have received your brand details and will be in touch shortly.
+          </p>
+          <button id="reset-form-btn" type="button" class="mt-8 px-6 py-2.5 text-sm font-semibold text-brand-black bg-brand-gold hover:bg-brand-goldHover rounded-lg transition-colors">
+            Submit Another Inquiry
+          </button>
+        </div>
+
+        <!-- Inquiry Form -->
+        <form id="inquiry-form" novalidate class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-neutral-300 mb-2">Full Name <span class="text-brand-gold">*</span></label>
+              <input type="text" id="name" name="name" required placeholder="Jane Doe"
+                class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white placeholder-neutral-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors" />
+            </div>
+
+            <!-- Company / Brand Name -->
+            <div>
+              <label for="company" class="block text-sm font-medium text-neutral-300 mb-2">Company / Brand Name <span class="text-brand-gold">*</span></label>
+              <input type="text" id="company" name="company" required placeholder="Acme Goods Inc."
+                class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white placeholder-neutral-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-neutral-300 mb-2">Work Email <span class="text-brand-gold">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="jane@acmegoods.com"
+                class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white placeholder-neutral-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors" />
+            </div>
+
+            <!-- Website / Catalog Link -->
+            <div>
+              <label for="website" class="block text-sm font-medium text-neutral-300 mb-2">Website or Catalog Link</label>
+              <input type="url" id="website" name="website" placeholder="https://acmegoods.com"
+                class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white placeholder-neutral-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors" />
+            </div>
+          </div>
+
+          <!-- Target Marketplaces -->
+          <div>
+            <label for="marketplace" class="block text-sm font-medium text-neutral-300 mb-2">Target Marketplaces</label>
+            <select id="marketplace" name="marketplace"
+              class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors">
+              <option value="Both">Both (Amazon.ca &amp; Amazon.com)</option>
+              <option value="Amazon.ca">Amazon.ca (Canada)</option>
+              <option value="Amazon.com">Amazon.com (United States)</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message" class="block text-sm font-medium text-neutral-300 mb-2">Message / Brand Goals <span class="text-brand-gold">*</span></label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell us about your products, SKU count, or current challenges on Amazon..."
+              class="w-full px-4 py-3 rounded-xl bg-brand-black border border-white/15 text-white placeholder-neutral-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors resize-none"></textarea>
+          </div>
+
+          <!-- Inline Validation Error Box -->
+          <div id="form-error" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-4 text-base font-semibold text-brand-black bg-brand-gold hover:bg-brand-goldHover rounded-xl transition-all duration-200 shadow-lg shadow-brand-gold/15 hover:shadow-brand-gold/30">
+            Send Brand Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-charcoal border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <a href="#home" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ProcureAid Logo">
+                <path d="M20 6L6 16.5V21.5L20 11L34 21.5V16.5L20 6Z" fill="#FFFFFF" />
+                <path d="M20 15L6 25.5V30.5L20 20L34 30.5V25.5L20 15Z" fill="#FFFFFF" />
+                <path d="M20 24L8.5 32.5V35L20 26.5L31.5 35V32.5L20 24Z" fill="#d4b996" />
+              </svg>
+            </div>
+            <div class="flex flex-col leading-none">
+              <span class="font-display font-bold text-lg tracking-tight text-white">Procure<span class="text-brand-gold">Aid</span></span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-400 font-medium mt-0.5">Distributions</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-neutral-400 max-w-sm leading-relaxed">
+            Dedicated Amazon wholesale distribution and brand management partner serving North American brands across Amazon.ca and Amazon.com.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-semibold text-sm text-white uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-400">
+            <li><a href="#home" class="hover:text-brand-gold transition-colors">Home</a></li>
+            <li><a href="#mission" class="hover:text-brand-gold transition-colors">Mission</a></li>
+            <li><a href="#services" class="hover:text-brand-gold transition-colors">Services</a></li>
+            <li><a href="#why-us" class="hover:text-brand-gold transition-colors">Why Us?</a></li>
+            <li><a href="#how-it-works" class="hover:text-brand-gold transition-colors">How It Works</a></li>
+            <li><a href="#about" class="hover:text-brand-gold transition-colors">About</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-semibold text-sm text-white uppercase tracking-wider mb-4">Contact</h4>
+          <ul class="space-y-3 text-sm text-neutral-400">
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:hello@procureaid.ca" class="hover:text-white transition-colors">hello@procureaid.ca</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Ontario, Canada</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>&copy; <span id="current-year"></span> ProcureAid Distributions Inc. All rights reserved.</p>
+        <p>Amazon.ca &amp; Amazon.com Wholesale Partner</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Set dynamic copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle Logic
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+    }));
+
+    // Sticky Navbar Background Elevation on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-brand-black/95', 'shadow-lg', 'border-white/10');
+        navbar.classList.remove('bg-brand-black/70', 'border-white/5');
+      } else {
+        navbar.classList.remove('bg-brand-black/95', 'shadow-lg', 'border-white/10');
+        navbar.classList.add('bg-brand-black/70', 'border-white/5');
+      }
+    });
+
+    // Scroll Reveal Animations using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Inquiry Form Client-Side Validation & Confirmation
+    const inquiryForm = document.getElementById('inquiry-form');
+    const formError = document.getElementById('form-error');
+    const formSuccess = document.getElementById('form-success');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formError.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !company || !email || !message) {
+        formError.textContent = 'Please fill in all required fields marked with an asterisk (*).';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        formError.textContent = 'Please enter a valid work email address.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      // Show confirmation state
+      inquiryForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      inquiryForm.reset();
+      formSuccess.classList.add('hidden');
+      inquiryForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
